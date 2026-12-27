@@ -1172,7 +1172,13 @@ async function load(date, lang = LANG, at = 0) {
   history.replaceState(null, "", L ? `#${date}/${L}` : `#${date}`);
 }
 // All episodes share the station card. Embeds retain the selected episode.
-const SHARE = document.querySelector('link[rel="canonical"]').href;
+function stationShareUrl() {
+  const url = new URL(document.querySelector('link[rel="canonical"]').href);
+  // episodes.json is newest first, even when an older episode is playing.
+  const latest = EPS[0]?.date;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(latest)) url.searchParams.set("card", latest.replaceAll("-", ""));
+  return url.href;
+}
 const shareMenu = on => { $("shareMenu").hidden = !on; $("share").setAttribute("aria-expanded", on); };
 $("share").onclick = () => {
   $("shareMenu").querySelector("[data-act=native]").hidden = !navigator.share;
@@ -1187,12 +1193,13 @@ $("shareMenu").onclick = async e => {
   shareMenu(false);
   const label = $("share").querySelector("span");
   try {
-    const text = st("name") + "\n" + SHARE;
+    const shareUrl = stationShareUrl();
+    const text = st("name") + "\n" + shareUrl;
     const targets = {
-      x: ["https://twitter.com/intent/tweet", {text: st("name"), url: SHARE}],
-      line: ["https://social-plugins.line.me/lineit/share", {url: SHARE}],
+      x: ["https://twitter.com/intent/tweet", {text: st("name"), url: shareUrl}],
+      line: ["https://social-plugins.line.me/lineit/share", {url: shareUrl}],
       bsky: ["https://bsky.app/intent/compose", {text}],
-      fb: ["https://www.facebook.com/sharer/sharer.php", {u: SHARE}]
+      fb: ["https://www.facebook.com/sharer/sharer.php", {u: shareUrl}]
     };
     if (Object.hasOwn(targets, act)) {
       const [base, params] = targets[act];
@@ -1201,8 +1208,8 @@ $("shareMenu").onclick = async e => {
       window.open(intent.href, "_blank", "noopener,noreferrer");
       return;
     }
-    if (act === "native") { await navigator.share({ title: st("name"), url: SHARE }); return; }
-    await navigator.clipboard.writeText(act === "embed" ? embedCode() : SHARE);
+    if (act === "native") { await navigator.share({ title: st("name"), url: shareUrl }); return; }
+    await navigator.clipboard.writeText(act === "embed" ? embedCode() : shareUrl);
     label.textContent = tr("copied"); setTimeout(() => { label.textContent = tr("share"); }, 1800);
   } catch {}
 };
