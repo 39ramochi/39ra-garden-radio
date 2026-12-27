@@ -4,6 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>39ra Garden Radio — NIGHT GARDEN BROADCAST</title>
+<link rel="canonical" href="https://39ramochi.github.io/39ra-garden-radio/">
+<meta name="description" content="AI、PC、ゲーム、AI音楽のニュースを夜の庭からお届けする情報番組。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="39ra Garden Radio">
+<meta property="og:url" content="https://39ramochi.github.io/39ra-garden-radio/">
+<meta property="og:title" content="39ra Garden Radio">
+<meta property="og:description" content="AI、PC、ゲーム、AI音楽のニュースを夜の庭からお届けする情報番組。">
+<meta property="og:image" content="https://39ramochi.github.io/39ra-garden-radio/assets/garden-radio-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="39ra Garden Radio｜月明かりの庭から番組を届けるキャスター">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="39ra Garden Radio">
+<meta name="twitter:description" content="AI、PC、ゲーム、AI音楽のニュースを夜の庭からお届けする情報番組。">
+<meta name="twitter:image" content="https://39ramochi.github.io/39ra-garden-radio/assets/garden-radio-card.jpg">
+<meta name="twitter:image:alt" content="39ra Garden Radio｜月明かりの庭から番組を届けるキャスター">
 <link rel="icon" id="favicon" href="data:,">
 <script>if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add("embed")</script>
 <style>
@@ -288,7 +306,7 @@ html.ep008-no-subtitles :is(#cap,#now){display:none !important}
   font:700 13px var(--mono);cursor:pointer;transition:color .2s,border-color .2s}
 #rate:hover{color:var(--text);border-color:var(--muted)}
 #rate.on{color:var(--ink);background:var(--yellow);border-color:var(--yellow)}
-/* share this episode: the link to its share page (share/<date>-<lang>.html, made by tools/share.py) */
+/* Station sharing */
 #share{display:flex;align-items:center;gap:6px;flex:none;height:34px;padding:0 14px 0 11px;border:1px solid var(--line);border-radius:999px;
   background:#12151d;color:var(--text);font:600 13px var(--jp);cursor:pointer}
 #share svg{width:16px;height:16px;fill:currentColor}
@@ -539,8 +557,8 @@ html.v #cam .credit{left:24px;right:24px;bottom:16px;max-width:none;font-size:32
     <input type="range" id="seek" min="0" max="1000" value="0" aria-label="再生位置">
     <span class="time" id="time">0:00 / 0:00</span>
     <button id="rate" aria-label="再生速度">1×</button>
-    <div class="sharewrap"><div id="shareMenu" role="menu" hidden><button data-act="native" role="menuitem"></button><button data-act="link" role="menuitem"></button><button data-act="embed" role="menuitem"></button></div>
-    <button id="share" hidden aria-haspopup="menu"><svg viewBox="0 0 24 24"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.2-2.9-2.8-2.9z"/></svg><span></span></button></div>
+    <div class="sharewrap"><div id="shareMenu" role="menu" hidden><button data-act="x" role="menuitem">Xで共有</button><button data-act="native" role="menuitem"></button><button data-act="link" role="menuitem"></button><button data-act="embed" role="menuitem"></button></div>
+    <button id="share" aria-label="共有" aria-expanded="false" aria-haspopup="menu"><svg viewBox="0 0 24 24"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.2-2.9-2.8-2.9z"/></svg><span></span></button></div>
   </div>
   <div class="mnav" id="mnav"></div>
   <div class="chan"><span class="av"><i class="logo"></i><b id="avch"></b></span><div class="nm"><b id="cname"></b><small id="ctag"></small></div>
@@ -563,7 +581,7 @@ const WEEK = "日月火水木金土";
 // says per date which exist ({date, ja: {title, seconds}, en: {...}}). The older one-language list ({date, title,
 // seconds} with episodes/<date>.json) still works. The words of the page itself are below.
 const UI = {
-  ja: { share: "共有", copied: "コピーしました", resumeAt: t => `${t} から続きを再生`, from0: "最初から", heard: "聞いた", partway: t => `途中 ${t}`, rate: "再生速度", wxHere: "現在地", wxCredit: "天気：Open-Meteo（CC BY 4.0）", wxNoGeo: "位置情報が使えませんでした", wxPrompt: "右上から場所を選ぶと、天気が出ます", wxChoose: "場所を選ぶ", wxUseHere: "現在地にする", wxJapan: "日本", wxWorld: "世界", wxHi: "最高", wxLo: "最低", wxRain: "降水", copyHint: "押すとコピー", native: "共有…", copyLink: "リンクをコピー", copyEmbed: "埋め込みコードをコピー", openPage: "ページを開く", news: "ニュース", none: "詳細なし", jump: "この話題へ", bye: "またあした！", related: "関連記事", open: "記事をひらく ↗",
+  ja: { share: "共有", copied: "コピーしました", resumeAt: t => `${t} から続きを再生`, from0: "最初から", heard: "聞いた", partway: t => `途中 ${t}`, rate: "再生速度", wxHere: "現在地", wxCredit: "天気：Open-Meteo（CC BY 4.0）", wxNoGeo: "位置情報が使えませんでした", wxPrompt: "右上から場所を選ぶと、天気が出ます", wxChoose: "場所を選ぶ", wxUseHere: "現在地にする", wxJapan: "日本", wxWorld: "世界", wxHi: "最高", wxLo: "最低", wxRain: "降水", copyHint: "押すとコピー", native: "共有…", copyLink: "番組のリンクをコピー", copyEmbed: "埋め込みコードをコピー", openPage: "ページを開く", news: "ニュース", none: "詳細なし", jump: "この話題へ", bye: "またあした！", related: "関連記事", open: "記事をひらく ↗",
         notFound: c => `リンク先が見つかりませんでした（${c}）`, source: "出典", script: "台本を読む", past: "これまでの放送", talk: "コメント", talkNote: "書きこむには GitHub のアカウントが要ります。コメントは GitHub Discussions に保存され、ここは giscus.app から読みこんでいます。",
         expired: "この回の音声は公開が終わりました（台本は下で読めます）", loading: "読み込み中…", empty: "まだ放送がありません",
         muted: "音声オフ・クリックでオン", sep: "・", colon: "：" },
@@ -1148,13 +1166,9 @@ async function load(date, lang = LANG, at = 0) {
   if (at > 0) $("resume").hidden = true;
   if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: ep.title, artist: st("name"), album: dateFmt(ep.date) });
   history.replaceState(null, "", L ? `#${date}/${L}` : `#${date}`);
-  // the share button shows when this episode has a share page
-  SHARE = new URL(`share/${name}.html`, location.href).href;
-  $("share").hidden = true;
-  fetch(SHARE, { method: "HEAD", cache: "no-store" }).then(r => { if (r.ok && SHARE.includes(name)) $("share").hidden = false; }).catch(() => {});
 }
-// share: a small menu - the phone's share sheet (where there is one), copy the link, copy the code to embed the player
-let SHARE = "";
+// All episodes share the station card. Embeds retain the selected episode.
+const SHARE = document.querySelector('link[rel="canonical"]').href;
 const shareMenu = on => { $("shareMenu").hidden = !on; $("share").setAttribute("aria-expanded", on); };
 $("share").onclick = () => {
   $("shareMenu").querySelector("[data-act=native]").hidden = !navigator.share;
@@ -1169,7 +1183,14 @@ $("shareMenu").onclick = async e => {
   shareMenu(false);
   const label = $("share").querySelector("span");
   try {
-    if (act === "native") { await navigator.share({ title: `${ep.title} | ${st("name")}`, url: SHARE }); return; }
+    if (act === "x") {
+      const intent = new URL("https://twitter.com/intent/tweet");
+      intent.searchParams.set("text", st("name"));
+      intent.searchParams.set("url", SHARE);
+      window.open(intent.href, "_blank", "noopener,noreferrer");
+      return;
+    }
+    if (act === "native") { await navigator.share({ title: st("name"), url: SHARE }); return; }
     await navigator.clipboard.writeText(act === "embed" ? embedCode() : SHARE);
     label.textContent = tr("copied"); setTimeout(() => { label.textContent = tr("share"); }, 1800);
   } catch {}
